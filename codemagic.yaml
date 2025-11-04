@@ -1,0 +1,22 @@
+workflows:
+  build-android:
+    name: Build AriaSmartApp APK
+    max_build_duration: 60
+    instance_type: standard
+    scripts:
+      - name: Checkout repository
+        script: git clone https://github.com/mansoorarshad88-collab/AriaSmartApp.git
+      - name: Install dependencies
+        script: |
+          sudo apt update
+          sudo apt install -y python3-pip python3-setuptools build-essential unzip zip
+          pip3 install --upgrade pip setuptools wheel cython buildozer
+      - name: Build APK
+        script: |
+          cd AriaSmartApp
+          if [ ! -f "buildozer.spec" ]; then
+            buildozer init
+          fi
+          buildozer android debug
+    artifacts:
+      - build/outputs/**/*.apk
